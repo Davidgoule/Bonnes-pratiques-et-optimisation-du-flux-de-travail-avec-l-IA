@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte tarifs</title>
+  <style>
+    .pricing {
+      width: 300px;
+      margin: auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    .title { font-size: 22px; font-weight: bold; }
+    .price { font-size: 18px; color: green; }
+    .features { list-style: none; padding-left: 0; margin: 0; }
+    .features li { padding: 4px; border-bottom: 1px solid #eee; }
+    .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .btn:hover { background: darkblue; }
+    #cartes { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div id="cartes"></div>
+
+  <script>
+    /**
+     * @param {{ titre: string, prix: string, caracteristiques: string[] }} donnees
+     * @param {{ libelleBouton?: string }} [options]
+     * @returns {HTMLElement}
+     */
+    function creerCarte(donnees, options) {
+      var libelle = (options && options.libelleBouton) || "Démarrer l'essai";
+
+      var root = document.createElement("div");
+      root.className = "pricing";
+
+      var h2 = document.createElement("h2");
+      h2.className = "title";
+      h2.textContent = donnees.titre;
+
+      var p = document.createElement("p");
+      p.className = "price";
+      p.textContent = donnees.prix;
+
+      var ul = document.createElement("ul");
+      ul.className = "features";
+      for (var i = 0; i < donnees.caracteristiques.length; i++) {
+        var li = document.createElement("li");
+        li.textContent = donnees.caracteristiques[i];
+        ul.appendChild(li);
+      }
+
+      var btn = document.createElement("button");
+      btn.className = "btn";
+      btn.type = "button";
+      btn.textContent = libelle;
+
+      root.appendChild(h2);
+      root.appendChild(p);
+      root.appendChild(ul);
+      root.appendChild(btn);
+
+      return root;
+    }
+
+    var conteneur = document.getElementById("cartes");
+
+    conteneur.appendChild(
+      creerCarte({
+        titre: "Forfait de base",
+        prix: "9,99 $/mois",
+        caracteristiques: [
+          "1 Go de stockage",
+          "Assistance de base",
+          "Toutes les fonctionnalités principales"
+        ]
+      })
+    );
+
+    conteneur.appendChild(
+      creerCarte({
+        titre: "Forfait pro",
+        prix: "19,99 $/mois",
+        caracteristiques: [
+          "100 Go de stockage",
+          "Assistance prioritaire"
+        ]
+      }, { libelleBouton: "Choisir ce forfait" })
+    );
+  </script>
+</body>
+</html>
